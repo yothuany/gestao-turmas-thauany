@@ -1,0 +1,144 @@
+@page "/turmas/novo"
+@page "/turmas/editar/{Id:int}"
+@inject IDbContextFactory<GestaoTurmasContext> DbFactory
+@inject NavigationManager Navigation
+
+<PageHeader Titulo="@(Id.HasValue ? "Editar turma" : "Cadastrar turma")" Descricao="Informe os dados e selecione um ou mais professores.">
+    <a class="btn btn-outline-secondary" href="/turmas">Voltar para turmas</a>
+</PageHeader>
+
+<ContentCard>
+    @if (carregando)
+    {
+        <p class="text-secondary">Carregando formulário...</p>
+    }
+    else if (naoEncontrada)
+    {
+        <div class="alert alert-warning">Turma não encontrada.</div>
+    }
+    else
+    {
+        @if (!string.IsNullOrWhiteSpace(mensagem))
+        {
+            <div class="alert alert-warning">@mensagem</div>
+        }
+
+        @if (professores.Count == 0)
+        {
+            <div class="alert alert-info">Cadastre pelo menos um professor antes de cadastrar uma turma. <a href="/professores/novo">Cadastrar professor</a>.</div>
+        }
+
+        <FormularioTurma Modelo="turma" Professores="professores" EhEdicao="Id.HasValue" AoSalvar="SalvarAsync" />
+    }
+</ContentCard>
+
+@code {
+    [Parameter] public int? Id { get; set; }
+
+    private Turma turma = new();
+    private List<Professor> professores = new();
+    private bool carregando = true;
+    private bool naoEncontrada;
+    private string? mensagem;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        carregando = true;
+        naoEncontrada = false;
+        mensagem = null;
+
+        await using var db = await DbFactory.CreateDbContextAsync();
+        professores = await db.Professores.AsNoTracking()
+            .OrderBy(p => p.Nome)
+            .ToListAsync();
+
+        if (Id.HasValue)
+        {
+            var existente = await db.Turmas.AsNoTracking()
+                .Include(t => t.Professores)
+                .FirstOrDefaultAsync(t => t.Id == Id.Value);
+            if (existente is null)
+            {
+                naoEncontrada = true;
+                turma = new Turma();
+            }
+            else
+            {
+                turma = existente;
+            }
+        }
+        else
+        {
+            turma = new Turma { AnoLetivo = DateTime.Today.Year, Capacidade = 30 };
+        }
+
+        carregando = false;
+    }
+
+    private async Task SalvarAsync(Turma dados)
+    {
+        mensagem = null;
+        var professorIds = dados.Professores.Select(p => p.Id).Distinct().ToList();
+
+        if (professorIds.Count == 0)
+        {
+            mensagem = "Selecione pelo menos um professor para a turma.";
+            return;
+        }
+
+        await using var db = await DbFactory.CreateDbContextAsync();
+        var professoresSelecionados = await db.Professores
+            .Where(p => professorIds.Contains(p.Id))
+            .ToListAsync();
+
+        if (professoresSelecionados.Count != professorIds.Count)
+        {
+            mensagem = "Um ou mais professores selecionados não foram encontrados. Atualize a página e tente novamente.";
+            return;
+        }
+
+        if (Id.HasValue)
+        {
+            var existente = await db.Turmas
+                .Include(t => t.Professores)
+                .FirstOrDefaultAsync(t => t.Id == Id.Value);
+            if (existente is null)
+            {
+                mensagem = "A turma não foi encontrada para atualização.";
+                return;
+            }
+
+            var alunosMatriculados = await db.Alunos.CountAsync(a => a.TurmaId == Id.Value);
+            if (dados.Capacidade < alunosMatriculados)
+            {
+                mensagem = $"A capacidade não pode ser menor que a quantidade atual de alunos ({alunosMatriculados}).";
+                return;
+            }
+
+            existente.Nome = dados.Nome;
+            existente.Codigo = dados.Codigo;
+            existente.Serie = dados.Serie;
+            existente.Turno = dados.Turno;
+            existente.Capacidade = dados.Capacidade;
+            existente.AnoLetivo = dados.AnoLetivo;
+            existente.Professores.Clear();
+            foreach (var professor in professoresSelecionados)
+                existente.Professores.Add(professor);
+        }
+        else
+        {
+            dados.Professores = professoresSelecionados;
+            db.Turmas.Add(dados);
+        }
+
+        try
+        {
+            await db.SaveChangesAsync();
+            Navigation.NavigateTo("/turmas");
+        }
+        catch (DbUpdateException)
+        {
+            mensagem = "Não foi possível salvar. Confira se o código da turma já está cadastrado e se os professores selecionados existem.";
+        }
+    }
+}

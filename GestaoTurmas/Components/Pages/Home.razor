@@ -1,0 +1,116 @@
+@page "/"
+@inject IDbContextFactory<GestaoTurmasContext> DbFactory
+
+<section class="dashboard-welcome">
+    <div class="welcome-copy">
+        <span class="welcome-tag"><span></span> PAINEL ACADÊMICO</span>
+        <h1>Visão geral</h1>
+        <p>Acompanhe os dados da sua instituição e mantenha professores, turmas e alunos organizados em um só lugar.</p>
+    </div>
+    <div class="welcome-actions">
+        <a class="btn btn-primary" href="/turmas/novo"><span class="button-plus">＋</span> Nova turma</a>
+        <a class="btn btn-light-outline" href="/alunos/novo"><span class="button-plus">＋</span> Novo aluno</a>
+    </div>
+    <div class="welcome-decoration welcome-decoration-one"></div>
+    <div class="welcome-decoration welcome-decoration-two"></div>
+</section>
+
+<div class="section-heading">
+    <div>
+        <h2>Resumo do sistema</h2>
+        <p>Indicadores atualizados com os registros cadastrados.</p>
+    </div>
+    <span class="live-label"><span></span> Dados do banco</span>
+</div>
+
+<div class="row g-3 g-xl-4 mb-4 metric-grid">
+    <div class="col-12 col-md-4">
+        <section class="metric-card metric-professors h-100">
+            <div class="metric-card-top">
+                <span class="metric-icon">♙</span>
+                <span class="metric-type">EQUIPE</span>
+            </div>
+            <div class="metric-number">@totalProfessores</div>
+            <div class="metric-caption">Professores cadastrados</div>
+            <a class="metric-link" href="/professores">Consultar professores <span>↗</span></a>
+        </section>
+    </div>
+    <div class="col-12 col-md-4">
+        <section class="metric-card metric-classes h-100">
+            <div class="metric-card-top">
+                <span class="metric-icon">▤</span>
+                <span class="metric-type">ORGANIZAÇÃO</span>
+            </div>
+            <div class="metric-number">@totalTurmas</div>
+            <div class="metric-caption">Turmas cadastradas</div>
+            <a class="metric-link" href="/turmas">Consultar turmas <span>↗</span></a>
+        </section>
+    </div>
+    <div class="col-12 col-md-4">
+        <section class="metric-card metric-students h-100">
+            <div class="metric-card-top">
+                <span class="metric-icon">♧</span>
+                <span class="metric-type">MATRÍCULAS</span>
+            </div>
+            <div class="metric-number">@totalAlunos</div>
+            <div class="metric-caption">Alunos cadastrados</div>
+            <a class="metric-link" href="/alunos">Consultar alunos <span>↗</span></a>
+        </section>
+    </div>
+</div>
+
+<ContentCard>
+    <div class="section-heading usage-heading">
+        <div>
+            <h2>Comece por aqui</h2>
+            <p>Um fluxo simples para organizar a rotina escolar.</p>
+        </div>
+        <span class="workflow-label">3 etapas</span>
+    </div>
+    <div class="row g-3 workflow-grid">
+        <div class="col-md-4">
+            <div class="workflow-step">
+                <span class="workflow-number">01</span>
+                <div>
+                    <h3>Cadastre professores</h3>
+                    <p>Registre os profissionais e suas áreas de atuação.</p>
+                    <a href="/professores">Acessar professores <span>→</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="workflow-step">
+                <span class="workflow-number">02</span>
+                <div>
+                    <h3>Organize as turmas</h3>
+                    <p>Defina série, turno, capacidade e professores da turma.</p>
+                    <a href="/turmas">Acessar turmas <span>→</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="workflow-step">
+                <span class="workflow-number">03</span>
+                <div>
+                    <h3>Matricule alunos</h3>
+                    <p>Vincule cada estudante à turma correspondente.</p>
+                    <a href="/alunos">Acessar alunos <span>→</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</ContentCard>
+
+@code {
+    private int totalProfessores;
+    private int totalTurmas;
+    private int totalAlunos;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        totalProfessores = await db.Professores.CountAsync();
+        totalTurmas = await db.Turmas.CountAsync();
+        totalAlunos = await db.Alunos.CountAsync();
+    }
+}

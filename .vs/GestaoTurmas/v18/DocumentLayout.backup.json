@@ -1,0 +1,354 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\components\\pages\\professorform.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\components\\pages\\professorform.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\components\\shared\\deletebutton.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\components\\shared\\deletebutton.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\components\\shared\\pageheader.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\components\\shared\\pageheader.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\components\\shared\\contentcard.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\components\\shared\\contentcard.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\components\\shared\\tabelaprofessores.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\components\\shared\\tabelaprofessores.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\components\\pages\\turmas.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\components\\pages\\turmas.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\components\\shared\\formularioturma.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\components\\shared\\formularioturma.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\components\\shared\\formularioprofessor.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\components\\shared\\formularioprofessor.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\data\\gestaoturmascontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\data\\gestaoturmascontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\models\\turma.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\models\\turma.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\models\\professor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\models\\professor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\models\\aluno.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\models\\aluno.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\components\\pages\\professores.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\components\\pages\\professores.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\components\\shared\\tabelaturmas.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\components\\shared\\tabelaturmas.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\components\\shared\\formularioaluno.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\components\\shared\\formularioaluno.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\components\\pages\\turmadetalhes.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\components\\pages\\turmadetalhes.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|c:\\users\\celes\\downloads\\gestaoturmas-visual-moderno-detalhes-turma\\gestaoturmas\\migrations\\20261202125242_permitirvariosprofessoresporturma.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{21C15BC9-BE48-4A85-9B69-1A37CAFF71CF}|GestaoTurmas\\GestaoTurmas.csproj|solutionrelative:gestaoturmas\\migrations\\20261202125242_permitirvariosprofessoresporturma.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ContentCard.razor",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Shared\\ContentCard.razor",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Components\\Shared\\ContentCard.razor",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Shared\\ContentCard.razor",
+              "RelativeToolTip": "GestaoTurmas\\Components\\Shared\\ContentCard.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T21:49:35.216Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "TabelaProfessores.razor",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Shared\\TabelaProfessores.razor",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Components\\Shared\\TabelaProfessores.razor",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Shared\\TabelaProfessores.razor",
+              "RelativeToolTip": "GestaoTurmas\\Components\\Shared\\TabelaProfessores.razor",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T21:50:52.847Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PageHeader.razor",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Shared\\PageHeader.razor",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Components\\Shared\\PageHeader.razor",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Shared\\PageHeader.razor",
+              "RelativeToolTip": "GestaoTurmas\\Components\\Shared\\PageHeader.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T21:50:25.933Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DeleteButton.razor",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Shared\\DeleteButton.razor",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Components\\Shared\\DeleteButton.razor",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Shared\\DeleteButton.razor",
+              "RelativeToolTip": "GestaoTurmas\\Components\\Shared\\DeleteButton.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T21:50:23.889Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ProfessorForm.razor",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Pages\\ProfessorForm.razor",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Components\\Pages\\ProfessorForm.razor",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Pages\\ProfessorForm.razor",
+              "RelativeToolTip": "GestaoTurmas\\Components\\Pages\\ProfessorForm.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T14:59:57.225Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Turmas.razor",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Pages\\Turmas.razor",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Components\\Pages\\Turmas.razor",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Pages\\Turmas.razor",
+              "RelativeToolTip": "GestaoTurmas\\Components\\Pages\\Turmas.razor",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAC4AAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T21:47:03.731Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "FormularioTurma.razor",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Shared\\FormularioTurma.razor",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Components\\Shared\\FormularioTurma.razor",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Shared\\FormularioTurma.razor",
+              "RelativeToolTip": "GestaoTurmas\\Components\\Shared\\FormularioTurma.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEIAAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T21:44:32.244Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "FormularioProfessor.razor",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Shared\\FormularioProfessor.razor",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Components\\Shared\\FormularioProfessor.razor",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Shared\\FormularioProfessor.razor",
+              "RelativeToolTip": "GestaoTurmas\\Components\\Shared\\FormularioProfessor.razor",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAACYAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T14:57:19.63Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "GestaoTurmasContext.cs",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Data\\GestaoTurmasContext.cs",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Data\\GestaoTurmasContext.cs",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Data\\GestaoTurmasContext.cs",
+              "RelativeToolTip": "GestaoTurmas\\Data\\GestaoTurmasContext.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T13:10:47.636Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Turma.cs",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Models\\Turma.cs",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Models\\Turma.cs",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Models\\Turma.cs",
+              "RelativeToolTip": "GestaoTurmas\\Models\\Turma.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAwwB4AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T13:09:22.714Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Professor.cs",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Models\\Professor.cs",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Models\\Professor.cs",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Models\\Professor.cs",
+              "RelativeToolTip": "GestaoTurmas\\Models\\Professor.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAwwBYAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:32:11.464Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "TabelaTurmas.razor",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Shared\\TabelaTurmas.razor",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Components\\Shared\\TabelaTurmas.razor",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Shared\\TabelaTurmas.razor",
+              "RelativeToolTip": "GestaoTurmas\\Components\\Shared\\TabelaTurmas.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T21:51:01.602Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Aluno.cs",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Models\\Aluno.cs",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Models\\Aluno.cs",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Models\\Aluno.cs",
+              "RelativeToolTip": "GestaoTurmas\\Models\\Aluno.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAowBkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T13:10:07.195Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Professores.razor",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Pages\\Professores.razor",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Components\\Pages\\Professores.razor",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Pages\\Professores.razor",
+              "RelativeToolTip": "GestaoTurmas\\Components\\Pages\\Professores.razor",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAB4AAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T21:53:59.311Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "FormularioAluno.razor",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Shared\\FormularioAluno.razor",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Components\\Shared\\FormularioAluno.razor",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Shared\\FormularioAluno.razor",
+              "RelativeToolTip": "GestaoTurmas\\Components\\Shared\\FormularioAluno.razor",
+              "ViewState": "AgIAACkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T14:59:27.745Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "TurmaDetalhes.razor",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Pages\\TurmaDetalhes.razor",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Components\\Pages\\TurmaDetalhes.razor",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Pages\\TurmaDetalhes.razor",
+              "RelativeToolTip": "GestaoTurmas\\Components\\Pages\\TurmaDetalhes.razor",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAvwEQAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T14:46:42.929Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Home.razor",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Components\\Pages\\Home.razor",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Pages\\Home.razor",
+              "RelativeToolTip": "GestaoTurmas\\Components\\Pages\\Home.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T14:46:39.618Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Components\\Layout\\MainLayout.razor",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Components\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "GestaoTurmas\\Components\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T13:06:40.926Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "20261202125242_PermitirVariosProfessoresPorTurma.cs",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Migrations\\20261202125242_PermitirVariosProfessoresPorTurma.cs",
+              "RelativeDocumentMoniker": "GestaoTurmas\\Migrations\\20261202125242_PermitirVariosProfessoresPorTurma.cs",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\Migrations\\20261202125242_PermitirVariosProfessoresPorTurma.cs",
+              "RelativeToolTip": "GestaoTurmas\\Migrations\\20261202125242_PermitirVariosProfessoresPorTurma.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T12:52:42.609Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\appsettings.json",
+              "RelativeDocumentMoniker": "GestaoTurmas\\appsettings.json",
+              "ToolTip": "C:\\Users\\celes\\Downloads\\GestaoTurmas-Visual-Moderno-Detalhes-Turma\\GestaoTurmas\\appsettings.json",
+              "RelativeToolTip": "GestaoTurmas\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-02T12:51:14.245Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

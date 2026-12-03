@@ -1,0 +1,48 @@
+<EditForm Model="@Modelo" OnValidSubmit="EnviarAsync" FormName="FormularioProfessor">
+    <DataAnnotationsValidator />
+    <ValidationSummary class="alert alert-danger" />
+
+    <div class="form-section-intro">
+        <span class="form-section-icon">01</span>
+        <div>
+            <h2>Dados do professor</h2>
+            <p>Preencha as informações de identificação e atuação profissional.</p>
+        </div>
+    </div>
+
+    <div class="row g-3 form-grid">
+        <div class="col-md-6">
+            <label class="form-label" for="nomeProfessor">Nome completo</label>
+            <InputText id="nomeProfessor" class="form-control" @bind-Value="Modelo.Nome" />
+            <ValidationMessage For="@(() => Modelo.Nome)" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="emailProfessor">E-mail</label>
+            <InputText id="emailProfessor" class="form-control" @bind-Value="Modelo.Email" />
+            <ValidationMessage For="@(() => Modelo.Email)" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="areaProfessor">Área de atuação</label>
+            <InputText id="areaProfessor" class="form-control" @bind-Value="Modelo.AreaAtuacao" />
+            <ValidationMessage For="@(() => Modelo.AreaAtuacao)" />
+        </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-primary">@(EhEdicao ? "Salvar alterações" : "Cadastrar professor")</button>
+        <a class="btn btn-outline-secondary" href="/professores">Cancelar</a>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter, EditorRequired]
+    public Professor Modelo { get; set; } = new();
+
+    [Parameter]
+    public bool EhEdicao { get; set; }
+
+    [Parameter]
+    public EventCallback<Professor> AoSalvar { get; set; }
+
+    private Task EnviarAsync() => AoSalvar.InvokeAsync(Modelo);
+}

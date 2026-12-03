@@ -1,0 +1,72 @@
+@page "/professores"
+@inject IDbContextFactory<GestaoTurmasContext> DbFactory
+
+<PageHeader Titulo="Professores" Descricao="Cadastre, consulte e edite os professores que podem atuar em várias turmas.">
+    <a class="btn btn-primary" href="/professores/novo">＋ Cadastrar professor</a>
+</PageHeader>
+
+@if (!string.IsNullOrWhiteSpace(mensagem))
+{
+    <div class="alert alert-warning alert-dismissible" role="alert">
+        @mensagem
+        <button type="button" class="btn-close" @onclick="() => mensagem = null" aria-label="Fechar"></button>
+    </div>
+}
+
+<ContentCard>
+    @if (carregando)
+    {
+        <p class="text-secondary mb-0">Carregando professores...</p>
+    }
+    else if (professores.Count == 0)
+    {
+        <div class="empty-state">
+            <h2 class="h5">Nenhum professor cadastrado</h2>
+            <p class="text-secondary">Cadastre professores para vinculá-los às turmas.</p>
+            <a class="btn btn-primary" href="/professores/novo">Cadastrar primeiro professor</a>
+        </div>
+    }
+    else
+    {
+        //
+        <TabelaProfessores Professores="professores" AoExcluir="ExcluirProfessor" />
+    }
+</ContentCard>
+
+@code {
+    private List<Professor> professores = new();
+    private bool carregando = true;
+    private string? mensagem;
+
+    protected override async Task OnInitializedAsync() => await CarregarAsync();
+
+    private async Task CarregarAsync()
+    {
+        carregando = true;
+        await using var db = await DbFactory.CreateDbContextAsync();
+        professores = await db.Professores.AsNoTracking()
+            .Include(p => p.Turmas)
+            .OrderBy(p => p.Nome)
+            .ToListAsync();
+        carregando = false;
+    }
+
+    private async Task ExcluirProfessor(int id)
+    {
+        mensagem = null;
+        await using var db = await DbFactory.CreateDbContextAsync();
+        var professor = await db.Professores.Include(p => p.Turmas)
+            .FirstOrDefaultAsync(p => p.Id == id);
+
+        if (professor is null) return;
+        if (professor.Turmas.Count > 0)
+        {
+            mensagem = "Este professor está vinculado a uma ou mais turmas. Remova o vínculo com as turmas antes de excluí-lo.";
+            return;
+        }
+
+        db.Professores.Remove(professor);
+        await db.SaveChangesAsync();
+        await CarregarAsync();
+    }
+}

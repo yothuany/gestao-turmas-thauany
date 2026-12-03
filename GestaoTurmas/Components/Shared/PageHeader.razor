@@ -1,0 +1,16 @@
+<div class="page-header">
+    <div class="page-heading-copy">
+        <span class="page-eyebrow">GESTÃO ESCOLAR</span>
+        <h1>@Titulo</h1>
+        <p>@Descricao</p>
+    </div>
+    <div class="page-header-actions">
+        @ChildContent
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Titulo { get; set; } = string.Empty;
+    [Parameter] public string Descricao { get; set; } = string.Empty;
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

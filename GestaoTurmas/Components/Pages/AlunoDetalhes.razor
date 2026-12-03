@@ -1,0 +1,73 @@
+@page "/alunos/detalhes/{Id:int}"
+@inject IDbContextFactory<GestaoTurmasContext> DbFactory
+
+<PageHeader Titulo="Detalhes do aluno" Descricao="Visualize os dados do estudante e seus vínculos.">
+    <a class="btn btn-outline-primary" href="/alunos/editar/@Id">Editar aluno</a>
+    <a class="btn btn-outline-secondary" href="/alunos">Voltar para alunos</a>
+</PageHeader>
+
+<ContentCard>
+    @if (carregando)
+    {
+        <p class="text-secondary">Carregando dados do aluno...</p>
+    }
+    else if (aluno is null)
+    {
+        <div class="alert alert-warning">Aluno não encontrado.</div>
+    }
+    else
+    {
+        <div class="student-detail-banner">
+            <span class="student-avatar">@aluno.Nome.Substring(0, 1).ToUpperInvariant()</span>
+            <div>
+                <span class="detail-overline">PERFIL DO ESTUDANTE</span>
+                <h2>@aluno.Nome</h2>
+                <p>@aluno.Email</p>
+            </div>
+        </div>
+        <div class="row g-3 detail-grid">
+            <div class="col-md-6">
+                <div class="detail-item">
+                    <span class="detail-label">Data de nascimento</span>
+                    <strong>@aluno.DataNascimento.ToString("dd/MM/yyyy")</strong>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="detail-item">
+                    <span class="detail-label">Turma</span>
+                    <strong>@aluno.Turma?.Nome (@aluno.Turma?.Codigo)</strong>
+                    <small>@aluno.Turma?.Serie · @aluno.Turma?.Turno</small>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="detail-item">
+                    <span class="detail-label">Professores da turma</span>
+                    <strong>@(aluno.Turma is null ? "—" : string.Join(", ", aluno.Turma.Professores.Select(p => p.Nome)))</strong>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="detail-item">
+                    <span class="detail-label">Áreas de atuação</span>
+                    <strong>@(aluno.Turma is null ? "—" : string.Join(", ", aluno.Turma.Professores.Select(p => p.AreaAtuacao)))</strong>
+                </div>
+            </div>
+        </div>
+    }
+</ContentCard>
+
+@code {
+    [Parameter] public int Id { get; set; }
+    private Aluno? aluno;
+    private bool carregando = true;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        carregando = true;
+        await using var db = await DbFactory.CreateDbContextAsync();
+        aluno = await db.Alunos.AsNoTracking()
+            .Include(a => a.Turma)
+            .ThenInclude(t => t!.Professores)
+            .FirstOrDefaultAsync(a => a.Id == Id);
+        carregando = false;
+    }
+}

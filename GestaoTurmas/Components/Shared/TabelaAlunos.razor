@@ -1,0 +1,38 @@
+<div class="table-responsive records-table-wrap">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
+            <tr>
+                <th>Aluno</th>
+                <th>E-mail</th>
+                <th>Nascimento</th>
+                <th>Turma</th>
+                <th>Professores</th>
+                <th class="text-end">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var aluno in Alunos)
+            {
+                <tr>
+                    <td><a class="fw-semibold" href="/alunos/detalhes/@aluno.Id">@aluno.Nome</a></td>
+                    <td>@aluno.Email</td>
+                    <td>@aluno.DataNascimento.ToString("dd/MM/yyyy")</td>
+                    <td>@aluno.Turma?.Nome</td>
+                    <td>@(aluno.Turma is null ? "—" : string.Join(", ", aluno.Turma.Professores.Select(p => p.Nome)))</td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary me-1" href="/alunos/editar/@aluno.Id">Editar</a>
+                        <DeleteButton Id="@aluno.Id" AoExcluir="AoExcluir" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<Aluno> Alunos { get; set; } = Array.Empty<Aluno>();
+
+    [Parameter]
+    public EventCallback<int> AoExcluir { get; set; }
+}

@@ -1,0 +1,36 @@
+<div class="table-responsive records-table-wrap">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Área de atuação</th>
+                <th>Turmas</th>
+                <th class="text-end">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var professor in Professores)
+            {
+                <tr>
+                    <td class="fw-semibold">@professor.Nome</td>
+                    <td>@professor.Email</td>
+                    <td>@professor.AreaAtuacao</td>
+                    <td>@professor.Turmas.Count</td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary me-1" href="/professores/editar/@professor.Id">Editar</a>
+                        <DeleteButton Id="@professor.Id" AoExcluir="AoExcluir" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<Professor> Professores { get; set; } = Array.Empty<Professor>();
+
+    [Parameter]
+    public EventCallback<int> AoExcluir { get; set; }
+}

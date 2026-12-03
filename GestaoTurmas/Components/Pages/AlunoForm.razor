@@ -1,0 +1,129 @@
+@page "/alunos/novo"
+@page "/alunos/editar/{Id:int}"
+@inject IDbContextFactory<GestaoTurmasContext> DbFactory
+@inject NavigationManager Navigation
+
+<PageHeader Titulo="@(Id.HasValue ? "Editar aluno" : "Matricular aluno")" Descricao="Preencha os dados do estudante e selecione a turma.">
+    <a class="btn btn-outline-secondary" href="/alunos">Voltar para alunos</a>
+</PageHeader>
+
+<ContentCard>
+    @if (carregando)
+    {
+        <p class="text-secondary">Carregando formulário...</p>
+    }
+    else if (naoEncontrado)
+    {
+        <div class="alert alert-warning">Aluno não encontrado.</div>
+    }
+    else
+    {
+        @if (!string.IsNullOrWhiteSpace(mensagem))
+        {
+            <div class="alert alert-warning">@mensagem</div>
+        }
+
+        @if (turmas.Count == 0)
+        {
+            <div class="alert alert-info">Cadastre pelo menos uma turma antes de matricular alunos. <a href="/turmas/novo">Cadastrar turma</a>.</div>
+        }
+
+        <FormularioAluno Modelo="aluno" Turmas="turmas" EhEdicao="Id.HasValue" AoSalvar="SalvarAsync" />
+    }
+</ContentCard>
+
+@code {
+    [Parameter] public int? Id { get; set; }
+
+    private Aluno aluno = new();
+    private List<Turma> turmas = new();
+    private bool carregando = true;
+    private bool naoEncontrado;
+    private string? mensagem;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        carregando = true;
+        naoEncontrado = false;
+        mensagem = null;
+
+        await using var db = await DbFactory.CreateDbContextAsync();
+        turmas = await db.Turmas.AsNoTracking()
+            .Include(t => t.Professores)
+            .OrderBy(t => t.Nome)
+            .ToListAsync();
+
+        if (Id.HasValue)
+        {
+            var existente = await db.Alunos.AsNoTracking()
+                .FirstOrDefaultAsync(a => a.Id == Id.Value);
+            if (existente is null)
+            {
+                naoEncontrado = true;
+                aluno = new Aluno();
+            }
+            else
+            {
+                aluno = existente;
+            }
+        }
+        else
+        {
+            aluno = new Aluno();
+        }
+
+        carregando = false;
+    }
+
+    private async Task SalvarAsync(Aluno dados)
+    {
+        mensagem = null;
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        var turma = await db.Turmas.FirstOrDefaultAsync(t => t.Id == dados.TurmaId);
+        if (turma is null)
+        {
+            mensagem = "A turma selecionada não foi encontrada.";
+            return;
+        }
+
+        // Ao editar, desconsidera o próprio aluno ao conferir a capacidade da turma.
+        var matriculados = await db.Alunos.CountAsync(a =>
+            a.TurmaId == dados.TurmaId && (!Id.HasValue || a.Id != Id.Value));
+
+        if (matriculados >= turma.Capacidade)
+        {
+            mensagem = "Esta turma já atingiu a capacidade máxima de alunos.";
+            return;
+        }
+
+        if (Id.HasValue)
+        {
+            var existente = await db.Alunos.FirstOrDefaultAsync(a => a.Id == Id.Value);
+            if (existente is null)
+            {
+                mensagem = "O aluno não foi encontrado para atualização.";
+                return;
+            }
+
+            existente.Nome = dados.Nome;
+            existente.Email = dados.Email;
+            existente.DataNascimento = dados.DataNascimento;
+            existente.TurmaId = dados.TurmaId;
+        }
+        else
+        {
+            db.Alunos.Add(dados);
+        }
+
+        try
+        {
+            await db.SaveChangesAsync();
+            Navigation.NavigateTo("/alunos");
+        }
+        catch (DbUpdateException)
+        {
+            mensagem = "Não foi possível salvar os dados do aluno. Confira os campos e a turma selecionada.";
+        }
+    }
+}

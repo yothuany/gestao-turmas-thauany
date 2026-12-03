@@ -1,0 +1,104 @@
+@page "/professores/novo"
+@page "/professores/editar/{Id:int}"
+@inject IDbContextFactory<GestaoTurmasContext> DbFactory
+@inject NavigationManager Navigation
+
+<PageHeader Titulo="@(Id.HasValue ? "Editar professor" : "Cadastrar professor")" Descricao="Informe os dados do professor.">
+    <a class="btn btn-outline-secondary" href="/professores">Voltar para professores</a>
+</PageHeader>
+
+<ContentCard>
+    @if (carregando)
+    {
+        <p class="text-secondary">Carregando formulário...</p>
+    }
+    else if (naoEncontrado)
+    {
+        <div class="alert alert-warning">Professor não encontrado.</div>
+    }
+    else
+    {
+        @if (!string.IsNullOrWhiteSpace(mensagem))
+        {
+            <div class="alert alert-warning">@mensagem</div>
+        }
+        //
+        <FormularioProfessor Modelo="professor" EhEdicao="Id.HasValue" AoSalvar="SalvarAsync" />
+    }
+</ContentCard>
+
+@code {
+    //
+    [Parameter] public int? Id { get; set; }
+
+    private Professor professor = new();
+    private bool carregando = true;
+    private bool naoEncontrado;
+    private string? mensagem;
+    //
+    protected override async Task OnParametersSetAsync()
+    {
+        carregando = true;
+        naoEncontrado = false;
+        mensagem = null;
+
+        if (Id.HasValue)
+        {
+            await using var db = await DbFactory.CreateDbContextAsync();
+            var existente = await db.Professores.AsNoTracking()
+                .FirstOrDefaultAsync(p => p.Id == Id.Value);
+
+            if (existente is null)
+            {
+                naoEncontrado = true;
+                professor = new Professor();
+            }
+            else
+            {
+                professor = existente;
+            }
+        }
+        else
+        {
+            professor = new Professor();
+        }
+
+        carregando = false;
+    }
+
+    private async Task SalvarAsync(Professor dados)
+    {
+        mensagem = null;
+        await using var db = await DbFactory.CreateDbContextAsync();
+        //
+        if (Id.HasValue)
+        {
+            var existente = await db.Professores.FirstOrDefaultAsync(p => p.Id == Id.Value);
+            if (existente is null)
+            {
+                mensagem = "O professor não foi encontrado para atualização.";
+                return;
+            }
+            //
+            existente.Nome = dados.Nome;
+            existente.Email = dados.Email;
+            existente.AreaAtuacao = dados.AreaAtuacao;
+        }
+        else
+        {
+            // Adiciona novo professor
+            db.Professores.Add(dados);
+        }
+
+        try
+        {
+            //
+            await db.SaveChangesAsync();
+            Navigation.NavigateTo("/professores");
+        }
+        catch (DbUpdateException)
+        {
+            mensagem = "Não foi possível salvar. Verifique se já existe outro professor com esse e-mail.";
+        }
+    }
+}

@@ -1,0 +1,62 @@
+<EditForm Model="@Modelo" OnValidSubmit="EnviarAsync" FormName="FormularioAluno">
+    <DataAnnotationsValidator />
+    <ValidationSummary class="alert alert-danger" />
+
+    <div class="form-section-intro">
+        <span class="form-section-icon">03</span>
+        <div>
+            <h2>Dados da matrícula</h2>
+            <p>Informe os dados do estudante e a turma em que será matriculado.</p>
+        </div>
+    </div>
+
+    <div class="row g-3 form-grid">
+        <div class="col-md-6">
+            <label class="form-label" for="nomeAluno">Nome completo do aluno</label>
+            <InputText id="nomeAluno" class="form-control" @bind-Value="Modelo.Nome" />
+            <ValidationMessage For="@(() => Modelo.Nome)" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="emailAluno">E-mail do aluno ou responsável</label>
+            <InputText id="emailAluno" class="form-control" @bind-Value="Modelo.Email" />
+            <ValidationMessage For="@(() => Modelo.Email)" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="nascimentoAluno">Data de nascimento</label>
+            <InputDate id="nascimentoAluno" class="form-control" @bind-Value="Modelo.DataNascimento" />
+            <ValidationMessage For="@(() => Modelo.DataNascimento)" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="turmaAluno">Turma</label>
+            <InputSelect id="turmaAluno" class="form-select" @bind-Value="Modelo.TurmaId">
+                <option value="0">Selecione uma turma...</option>
+                @foreach (var turma in Turmas)
+                {
+                    <option value="@turma.Id">@turma.Nome — @turma.Turno — Prof.: @(string.Join(", ", turma.Professores.Select(p => p.Nome)))</option>
+                }
+            </InputSelect>
+            <ValidationMessage For="@(() => Modelo.TurmaId)" />
+        </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-primary" disabled="@(Turmas.Count == 0)">@(EhEdicao ? "Salvar alterações" : "Salvar matrícula")</button>
+        <a class="btn btn-outline-secondary" href="/alunos">Cancelar</a>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter, EditorRequired]
+    public Aluno Modelo { get; set; } = new();
+
+    [Parameter]
+    public IReadOnlyList<Turma> Turmas { get; set; } = Array.Empty<Turma>();
+
+    [Parameter]
+    public bool EhEdicao { get; set; }
+
+    [Parameter]
+    public EventCallback<Aluno> AoSalvar { get; set; }
+
+    private Task EnviarAsync() => AoSalvar.InvokeAsync(Modelo);
+}

@@ -1,0 +1,123 @@
+<EditForm Model="@Modelo" OnValidSubmit="EnviarAsync" FormName="FormularioTurma">
+    <DataAnnotationsValidator />
+    <ValidationSummary class="alert alert-danger" />
+
+    <div class="form-section-intro">
+        <span class="form-section-icon">02</span>
+        <div>
+            <h2>Informações da turma</h2>
+            <p>Defina os dados da turma e selecione um ou mais professores.</p>
+        </div>
+    </div>
+
+    <div class="row g-3 form-grid">
+        <div class="col-md-6">
+            <label class="form-label" for="nomeTurma">Nome da turma</label>
+            <InputText id="nomeTurma" class="form-control" @bind-Value="Modelo.Nome" />
+            <ValidationMessage For="@(() => Modelo.Nome)" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="codigoTurma">Código</label>
+            <InputText id="codigoTurma" class="form-control" @bind-Value="Modelo.Codigo" placeholder="Ex.: 6A-2026" />
+            <ValidationMessage For="@(() => Modelo.Codigo)" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="serieTurma">Série/etapa</label>
+            <InputText id="serieTurma" class="form-control" @bind-Value="Modelo.Serie" placeholder="Ex.: 6º Ano" />
+            <ValidationMessage For="@(() => Modelo.Serie)" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="turnoTurma">Turno</label>
+            <InputSelect id="turnoTurma" class="form-select" @bind-Value="Modelo.Turno">
+                <option value="">Selecione...</option>
+                <option>Manhã</option>
+                <option>Tarde</option>
+                <option>Noite</option>
+                <option>Integral</option>
+            </InputSelect>
+            <ValidationMessage For="@(() => Modelo.Turno)" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="anoTurma">Ano letivo</label>
+            <InputNumber id="anoTurma" class="form-control" @bind-Value="Modelo.AnoLetivo" />
+            <ValidationMessage For="@(() => Modelo.AnoLetivo)" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="capacidadeTurma">Capacidade de alunos</label>
+            <InputNumber id="capacidadeTurma" class="form-control" @bind-Value="Modelo.Capacidade" />
+            <ValidationMessage For="@(() => Modelo.Capacidade)" />
+        </div>
+
+        <div class="col-12">
+            <label class="form-label">Professores da turma</label>
+            <p class="form-text mb-2">Marque todos os professores que lecionam nesta turma. É possível selecionar mais de um.</p>
+            @if (Professores.Count == 0)
+            {
+                <div class="alert alert-info mb-0">Cadastre pelo menos um professor antes de criar uma turma.</div>
+            }
+            else
+            {
+                <div class="teacher-selection-grid">
+                    @foreach (var professor in Professores)
+                    {
+                        <label class="teacher-option" for="professor-@professor.Id">
+                            <input id="professor-@professor.Id"
+                                   type="checkbox"
+                                   class="form-check-input"
+                                   checked="@ProfessoresSelecionados.Contains(professor.Id)"
+                                   @onchange="args => AlternarProfessor(professor.Id, args)" />
+                            <span>
+                                <strong>@professor.Nome</strong>
+                                <small>@professor.AreaAtuacao</small>
+                            </span>
+                        </label>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-primary" disabled="@(Professores.Count == 0)">@(EhEdicao ? "Salvar alterações" : "Cadastrar turma")</button>
+        <a class="btn btn-outline-secondary" href="/turmas">Cancelar</a>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter, EditorRequired]
+    public Turma Modelo { get; set; } = new();
+
+    [Parameter]
+    public IReadOnlyList<Professor> Professores { get; set; } = Array.Empty<Professor>();
+
+    [Parameter]
+    public bool EhEdicao { get; set; }
+
+    [Parameter]
+    public EventCallback<Turma> AoSalvar { get; set; }
+
+    private HashSet<int> ProfessoresSelecionados { get; set; } = new();
+
+    protected override void OnParametersSet()
+    {
+        ProfessoresSelecionados = Modelo.Professores.Select(p => p.Id).ToHashSet();
+    }
+
+    private void AlternarProfessor(int professorId, ChangeEventArgs args)
+    {
+        var marcado = args.Value is bool valor && valor;
+        if (marcado)
+            ProfessoresSelecionados.Add(professorId);
+        else
+            ProfessoresSelecionados.Remove(professorId);
+    }
+
+    private Task EnviarAsync()
+    {
+        Modelo.Professores = Professores
+            .Where(p => ProfessoresSelecionados.Contains(p.Id))
+            .ToList();
+
+        return AoSalvar.InvokeAsync(Modelo);
+    }
+}

@@ -1,0 +1,66 @@
+@page "/turmas"
+@inject IDbContextFactory<GestaoTurmasContext> DbFactory
+
+<PageHeader Titulo="Turmas" Descricao="Gerencie as turmas, seus turnos, capacidade e professores vinculados.">
+    <a class="btn btn-primary" href="/turmas/novo">＋ Cadastrar turma</a>
+</PageHeader>
+
+@if (!string.IsNullOrWhiteSpace(mensagem))
+{
+    <div class="alert alert-warning alert-dismissible" role="alert">
+        @mensagem
+        <button type="button" class="btn-close" @onclick="() => mensagem = null" aria-label="Fechar"></button>
+    </div>
+}
+
+<ContentCard>
+    @if (carregando)
+    {
+        <p class="text-secondary mb-0">Carregando turmas...</p>
+    }
+    else if (turmas.Count == 0)
+    {
+        <div class="empty-state"><h2 class="h5">Nenhuma turma cadastrada</h2><p class="text-secondary">Cadastre os professores que poderão ser vinculados à turma.</p><a class="btn btn-primary" href="/turmas/novo">Cadastrar primeira turma</a></div>
+    }
+    else
+    {
+        <TabelaTurmas Turmas="turmas" AoExcluir="ExcluirTurma" />
+    }
+</ContentCard>
+
+@code {
+    private List<Turma> turmas = new();
+    private bool carregando = true;
+    private string? mensagem;
+
+    protected override async Task OnInitializedAsync() => await CarregarAsync();
+
+    private async Task CarregarAsync()
+    {
+        //
+        carregando = true;
+        await using var db = await DbFactory.CreateDbContextAsync();
+        turmas = await db.Turmas.AsNoTracking()
+            .Include(t => t.Professores)
+            .Include(t => t.Alunos)
+            .OrderBy(t => t.Nome)
+            .ToListAsync();
+        carregando = false;
+    }
+
+    private async Task ExcluirTurma(int id)
+    {
+        mensagem = null;
+        await using var db = await DbFactory.CreateDbContextAsync();
+        var turma = await db.Turmas.Include(t => t.Alunos).FirstOrDefaultAsync(t => t.Id == id);
+        if (turma is null) return;
+        if (turma.Alunos.Count > 0)
+        {
+            mensagem = "Não é possível excluir esta turma porque existem alunos matriculados nela. Transfira ou exclua os alunos primeiro.";
+            return;
+        }
+        db.Turmas.Remove(turma);
+        await db.SaveChangesAsync();
+        await CarregarAsync();
+    }
+}

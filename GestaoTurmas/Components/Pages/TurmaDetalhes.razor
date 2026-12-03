@@ -1,0 +1,152 @@
+//
+@page "/turmas/detalhes/{Id:int}"
+@inject IDbContextFactory<GestaoTurmasContext> DbFactory
+
+<PageHeader Titulo="Detalhes da turma" Descricao="Visualize os professores responsáveis e os alunos matriculados nesta turma.">
+    <a class="btn btn-outline-primary" href="/turmas/editar/@Id">Editar turma</a>
+    <a class="btn btn-outline-secondary" href="/turmas">Voltar para turmas</a>
+</PageHeader>
+
+<ContentCard>
+    @if (carregando)
+    {
+        <p class="text-secondary mb-0">Carregando dados da turma...</p>
+    }
+    else if (turma is null)
+    {
+        <div class="alert alert-warning mb-0">Turma não encontrada.</div>
+    }
+    else
+    {
+        <div class="class-detail-banner">
+            <span class="class-avatar">@turma.Nome.Substring(0, 1).ToUpperInvariant()</span>
+            <div class="class-detail-heading">
+                <span class="detail-overline">DETALHES DA TURMA</span>
+                <h2>@turma.Nome</h2>
+                <p>@turma.Serie · @turma.Turno · Ano letivo @turma.AnoLetivo</p>
+            </div>
+            <span class="class-code-badge">@turma.Codigo</span>
+        </div>
+
+        <div class="row g-3 detail-grid mb-4">
+            <div class="col-md-4">
+                <div class="detail-item">
+                    <span class="detail-label">Professores vinculados</span>
+                    <strong>@turma.Professores.Count</strong>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="detail-item">
+                    <span class="detail-label">Alunos matriculados</span>
+                    <strong>@turma.Alunos.Count</strong>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="detail-item">
+                    <span class="detail-label">Vagas disponíveis</span>
+                    <strong>@Math.Max(0, turma.Capacidade - turma.Alunos.Count)</strong>
+                    <small>Capacidade total: @turma.Capacidade alunos</small>
+                </div>
+            </div>
+        </div>
+
+        <section class="related-section mb-4">
+            <div class="related-section-heading">
+                <div>
+                    <span class="detail-overline">EQUIPE PEDAGÓGICA</span>
+                    <h3>Professores da turma</h3>
+                </div>
+                <span class="related-count">@turma.Professores.Count</span>
+            </div>
+
+            @if (turma.Professores.Count == 0)
+            {
+                <div class="related-empty">Nenhum professor está vinculado a esta turma.</div>
+            }
+            else
+            {
+                <div class="row g-3">
+                    //
+                    @foreach (var professor in turma.Professores.OrderBy(p => p.Nome))
+                    {
+                        <div class="col-md-6 col-xl-4">
+                            <div class="related-person-card">
+                                <span class="related-person-avatar">@professor.Nome.Substring(0, 1).ToUpperInvariant()</span>
+                                <div class="related-person-info">
+                                    <strong>@professor.Nome</strong>
+                                    <span>@professor.AreaAtuacao</span>
+                                    <small>@professor.Email</small>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </section>
+
+        <section class="related-section">
+            <div class="related-section-heading">
+                <div>
+                    <span class="detail-overline">MATRÍCULAS</span>
+                    <h3>Alunos da turma</h3>
+                </div>
+                <span class="related-count">@turma.Alunos.Count</span>
+            </div>
+
+            @if (turma.Alunos.Count == 0)
+            {
+                <div class="related-empty">Ainda não existem alunos matriculados nesta turma.</div>
+            }
+            else
+            {
+                <div class="table-responsive records-table-wrap">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Aluno</th>
+                                <th>E-mail</th>
+                                <th>Data de nascimento</th>
+                                <th class="text-end">Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var aluno in turma.Alunos.OrderBy(a => a.Nome))
+                            {
+                                <tr>
+                                    <td class="fw-semibold">@aluno.Nome</td>
+                                    <td>@aluno.Email</td>
+                                    <td>@aluno.DataNascimento.ToString("dd/MM/yyyy")</td>
+                                    <td class="text-end">
+                                        <a class="btn btn-sm btn-outline-primary" href="/alunos/detalhes/@aluno.Id">Ver aluno</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+    }
+</ContentCard>
+
+//
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private Turma? turma;
+    private bool carregando = true;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        carregando = true;
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        turma = await db.Turmas
+            .AsNoTracking()
+            .Include(t => t.Professores)
+            .Include(t => t.Alunos)
+            .FirstOrDefaultAsync(t => t.Id == Id);
+
+        carregando = false;
+    }
+}

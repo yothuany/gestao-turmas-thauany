@@ -1,0 +1,62 @@
+<aside class="app-sidebar">
+    <a class="sidebar-brand" href="/" aria-label="Gestão de Turmas - página inicial">
+        <span class="brand-mark">GT</span>
+        <span class="brand-copy">
+            <strong>Gestão de Turmas</strong>
+            <small>PLATAFORMA ESCOLAR</small>
+        </span>
+    </a>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section-label">MENU PRINCIPAL</div>
+
+    <nav class="sidebar-nav" aria-label="Navegação principal">
+        <NavLink class="sidebar-link" href="/" Match="NavLinkMatch.All">
+            <span class="sidebar-link-icon">⌂</span>
+            <span>Visão geral</span>
+        </NavLink>
+        <NavLink class="sidebar-link" href="/professores">
+            <span class="sidebar-link-icon">♙</span>
+            <span>Professores</span>
+        </NavLink>
+        <NavLink class="sidebar-link" href="/turmas">
+            <span class="sidebar-link-icon">▤</span>
+            <span>Turmas</span>
+        </NavLink>
+        <NavLink class="sidebar-link" href="/alunos">
+            <span class="sidebar-link-icon">♧</span>
+            <span>Alunos</span>
+        </NavLink>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="sidebar-info-card">
+        <span class="sidebar-info-mark">✦</span>
+        <div>
+            <strong>Ambiente acadêmico</strong>
+            <small>Organização e acompanhamento</small>
+        </div>
+    </div>
+    <div class="sidebar-version">GESTÃO DE TURMAS <span>·</span> 2026</div>
+</aside>
+
+<div class="mobile-navigation">
+    <div class="mobile-nav-bar">
+        <a class="mobile-brand" href="/">
+            <span class="brand-mark">GT</span>
+            <span>Gestão de Turmas</span>
+        </a>
+        <button class="mobile-menu-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir menu de navegação">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <div class="collapse mobile-menu-panel" id="mobileMenu">
+        <nav class="mobile-menu-links" aria-label="Navegação móvel">
+            <NavLink class="mobile-menu-link" href="/" Match="NavLinkMatch.All">Visão geral</NavLink>
+            <NavLink class="mobile-menu-link" href="/professores">Professores</NavLink>
+            <NavLink class="mobile-menu-link" href="/turmas">Turmas</NavLink>
+            <NavLink class="mobile-menu-link" href="/alunos">Alunos</NavLink>
+        </nav>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+@inherits LayoutComponentBase
+
+<div class="app-shell">
+    <NavMenu />
+
+    <div class="app-main">
+        <header class="topbar">
+            <div class="topbar-heading">
+                <span class="topbar-kicker">GESTÃO ESCOLAR</span>
+                <div class="topbar-title">Área administrativa</div>
+            </div>
+            <div class="topbar-actions">
+                <span class="system-status"><span class="status-dot"></span> Sistema conectado</span>
+                <span class="topbar-avatar" aria-label="Gestão de Turmas">GT</span>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <div class="page-content-inner">
+                @Body
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <span><strong>Gestão de Turmas</strong> <span class="footer-separator">·</span> Sistema acadêmico</span>
+            <span>Organização simples para a rotina escolar</span>
+        </footer>
+    </div>
+</div>

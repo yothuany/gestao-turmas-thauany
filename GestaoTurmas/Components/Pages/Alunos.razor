@@ -1,0 +1,55 @@
+@page "/alunos"
+@inject IDbContextFactory<GestaoTurmasContext> DbFactory
+
+<PageHeader Titulo="Alunos" Descricao="Consulte, matricule e edite os estudantes e suas turmas.">
+    <a class="btn btn-primary" href="/alunos/novo">＋ Matricular aluno</a>
+</PageHeader>
+
+<ContentCard>
+    @if (carregando)
+    {
+        <p class="text-secondary mb-0">Carregando alunos...</p>
+    }
+    else if (alunos.Count == 0)
+    {
+        <div class="empty-state">
+            <h2 class="h5">Nenhum aluno cadastrado</h2>
+            <p class="text-secondary">Cadastre uma turma para depois matricular alunos.</p>
+            <a class="btn btn-primary" href="/alunos/novo">Matricular primeiro aluno</a>
+        </div>
+    }
+    else
+    {
+        <TabelaAlunos Alunos="alunos" AoExcluir="ExcluirAluno" />
+    }
+</ContentCard>
+
+@code {
+    private List<Aluno> alunos = new();
+    private bool carregando = true;
+
+    protected override async Task OnInitializedAsync() => await CarregarAsync();
+
+    private async Task CarregarAsync()
+    {
+        carregando = true;
+        await using var db = await DbFactory.CreateDbContextAsync();
+        alunos = await db.Alunos.AsNoTracking()
+            .Include(a => a.Turma)
+            .ThenInclude(t => t!.Professores)
+            .OrderBy(a => a.Nome)
+            .ToListAsync();
+        carregando = false;
+    }
+
+    private async Task ExcluirAluno(int id)
+    {
+        await using var db = await DbFactory.CreateDbContextAsync();
+        var aluno = await db.Alunos.FirstOrDefaultAsync(a => a.Id == id);
+        if (aluno is null) return;
+
+        db.Alunos.Remove(aluno);
+        await db.SaveChangesAsync();
+        await CarregarAsync();
+    }
+}

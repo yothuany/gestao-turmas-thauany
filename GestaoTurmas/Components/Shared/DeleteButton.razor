@@ -1,0 +1,10 @@
+<button type="button" class="btn btn-sm btn-outline-danger" @onclick="SolicitarExclusao">
+    Excluir
+</button>
+
+@code {
+    [Parameter] public int Id { get; set; }
+    [Parameter] public EventCallback<int> AoExcluir { get; set; }
+
+    private Task SolicitarExclusao() => AoExcluir.InvokeAsync(Id);
+}
